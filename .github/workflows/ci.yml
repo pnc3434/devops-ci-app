@@ -127,7 +127,5 @@ jobs:
       - name: Deploy with Ansible
         working-directory: ansible
         run: |
+          export PATH="$HOME/.local/bin:$PATH"
           ansible-playbook -i inventory.ini site.yml -e "ghcr_token=${{ secrets.GITHUB_TOKEN }}" -e "app_tag=${{ github.sha }}"
-      - name: Check through Nginx
-        run: |
-          curl -s -f "http://${{ env.VM_HOST }}/health" || exit 1

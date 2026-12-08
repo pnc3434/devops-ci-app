@@ -128,5 +128,5 @@ jobs:
       - name: Deploy with Ansible
         working-directory: ansible
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
+          source ~/ansible-venv/bin/activate
           ansible-playbook -i inventory.ini site.yml -e "ghcr_token=${{ secrets.GITHUB_TOKEN }}" -e "app_tag=${{ github.sha }}"

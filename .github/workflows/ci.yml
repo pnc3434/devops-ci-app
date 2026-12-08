@@ -120,12 +120,11 @@ jobs:
     env:
       VM_HOST: 192.168.56.101
     steps:
-      - name: Checkout manually
+      - name: Clean and Checkout
         run: |
-          git init
-          git remote add origin https://github.com/${{ github.repository }}.git
-          git fetch --depth 1 origin ${{ github.sha }}
-          git checkout FETCH_HEAD
+          rm -rf * .[!.]*
+          git clone https://github.com/${{ github.repository }}.git .
+          git checkout ${{ github.sha }}
       - name: Deploy with Ansible
         working-directory: ansible
         run: |
